@@ -1,0 +1,30 @@
+@startuml
+actor User
+participant MainActivity
+participant SQLiteHelper
+participant SQLiteDB
+participant WorkManager
+participant NotesListActivity
+
+User -> MainActivity : Input Title/Content & Capture Image
+User -> MainActivity : Click "Save Note"
+
+MainActivity -> SQLiteHelper : addNote(noteData)
+activate SQLiteHelper
+SQLiteHelper -> SQLiteDB : INSERT INTO notes_25
+SQLiteHelper --> MainActivity : Success/ID
+deactivate SQLiteHelper
+
+MainActivity -> WorkManager : Enqueue Periodic Reminder
+MainActivity -> NotesListActivity : Intent(context, NotesListActivity.class)
+activate NotesListActivity
+
+NotesListActivity -> SQLiteHelper : getAllNotes()
+activate SQLiteHelper
+SQLiteHelper -> SQLiteDB : SELECT * FROM notes_25
+SQLiteHelper --> NotesListActivity : List<Note>
+deactivate SQLiteHelper
+
+NotesListActivity -> User : Display Notes in RecyclerView
+deactivate NotesListActivity
+@enduml

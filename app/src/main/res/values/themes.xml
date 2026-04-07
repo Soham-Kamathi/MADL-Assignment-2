@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.Notesy" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/brown_main</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/brown_light</item>
+        <item name="colorOnPrimaryContainer">@color/brown_dark</item>
+
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/beige_dark</item>
+        <item name="colorOnSecondary">@color/brown_dark</item>
+
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/beige_main</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Background color. -->
+        <item name="android:windowBackground">@color/beige_main</item>
+    </style>
+
+    <style name="NoteInputStyle" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/brown_main</item>
+        <item name="hintTextColor">@color/brown_main</item>
+        <item name="android:textColorHint">@color/brown_light</item>
+    </style>
+
+    <style name="BrownButtonStyle" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brown_main</item>
+        <item name="android:textColor">@color/beige_light</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.SmallComponent</item>
+    </style>
+</resources>

@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+
+[*] -> "Enter Title & Content"
+"Enter Title & Content" -> "Capture / Select Image"
+"Capture / Select Image" -> "Set Priority Level"
+"Set Priority Level" -> "Click Save Note"
+"Click Save Note" -> "Stored in SQLite"
+"Stored in SQLite" -> "Navigate to List"
+"Navigate to List" -> "RecyclerView Display"
+"RecyclerView Display" -> "WorkManager Reminders"
+"WorkManager Reminders" -> "Notifications"
+"Notifications" -> "Shake to Refresh"
+"Shake to Refresh" -> [*]
+@enduml

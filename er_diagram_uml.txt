@@ -1,0 +1,14 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "notes_25" {
+  *id : INTEGER <<PK>>
+  --
+  title : TEXT
+  content : TEXT
+  image_path : TEXT
+  priority : INTEGER
+  timestamp : DATETIME
+}
+@enduml

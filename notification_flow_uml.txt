@@ -1,0 +1,18 @@
+@startuml
+participant WorkManager
+participant "NoteReminderWorker" as Worker
+participant "NotificationManager" as NM
+actor User
+
+WorkManager -> Worker : doWork()
+activate Worker
+
+Worker -> NM : createNotificationChannel() (if API >= 26)
+Worker -> NM : notify(ID, notification)
+activate NM
+NM -> User : Display Notification on System Tray
+deactivate NM
+
+Worker --> WorkManager : Result.success()
+deactivate Worker
+@enduml
